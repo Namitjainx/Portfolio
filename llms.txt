@@ -1,0 +1,20 @@
+# Inhouse by Namit Jain
+
+> Turnkey hardware and product development engineering studio delivering concepts and prototypes across the stack—from multi-layer PCB layout and embedded firmware to mechanical CAD and synthetic semiconductor research.
+
+## Core Capabilities & Disciplines
+- **PCB Design & Layout:** Multi-layer digital, analog, and RF PCBs (4–6+ layers), high-speed routing, impedance control, BOM optimization, and DFM/DFA packages ready for fabrication.
+- **Embedded Systems & Firmware:** Microcontroller bring-up (ESP32-S3, nRF9160, STM32), sensor integration (IMU, Time-of-Flight, optical flow), BLE/Wi-Fi/cellular telemetry, and low-power architecture.
+- **Mechanical CAD & Product Design:** Enclosure design, DFM for injection molding and CNC/3D printing, electromechanical integration, and reverse engineering.
+- **Robotics, Drones & IoT:** Custom flight hardware, nano-drone platforms, wearable electronics, and industrial telemetry nodes.
+- **Semiconductor & Synthetic Research:** Educational synthetic PDK collateral, LEF macro generation, and eFPGA architectural documentation (clearly tagged as educational models, not foundry-qualified designs).
+
+## Engagement & Commercial Terms
+- **Scope:** Indicative development scopes from project kickoff to a working engineering prototype.
+- **Global Quoting:** Quotes issued worldwide in the client's local currency.
+- **Export Compliance:** Defense, RF, and cryptographic concepts are subject to applicable export licensing (India SCOMET and destination country regulations).
+
+## Contact & Links
+- **Website:** https://inhousebynamit.com/
+- **LinkedIn:** https://www.linkedin.com/in/namit-jain-8364ab200/
+- **Project Inquiries:** Submit a concept brief directly via https://inhousebynamit.com/ (Email & WhatsApp workflows available on-site).
