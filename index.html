@@ -119,7 +119,7 @@ aside{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);ov
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
 .out{width:100%;min-height:240px;border:1px solid var(--line);background:var(--panel);padding:12px;font:12px var(--m);white-space:pre}
 .st{font-size:12.5px;padding:8px 10px;border:1px solid var(--grn);color:var(--grn);margin-top:8px;display:none}.st.on{display:block}
-footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--soft);font-size:12px}footer p{margin:0 0 8px}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--soft);font-size:12px}footer p{margin:0 0 8px}.sicons{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sicons .ib{padding:7px 10px;font-size:12.5px}
 </style></head><body>
 <svg id="bg" aria-hidden="true" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.5">
 <defs><g id="chip"><rect x="0" y="0" width="90" height="90"/><rect x="22" y="22" width="46" height="46"/><path d="M15 0v-18M35 0v-18M55 0v-18M75 0v-18M15 90v18M35 90v18M55 90v18M75 90v18M0 15h-18M0 35h-18M0 55h-18M0 75h-18M90 15h18M90 35h18M90 55h18M90 75h18"/></g>
@@ -128,16 +128,21 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--soft);fo
 <g><use href="#chip" x="520" y="300"/><use href="#tr" x="40" y="480"/><use href="#tr" x="760" y="120"/><use href="#chip" x="1020" y="140"/></g>
 <g><use href="#tr" x="300" y="620"/><use href="#chip" x="260" y="360"/><use href="#tr" x="560" y="500"/></g></svg>
 <header><div class="shell row"><div class="brand"><div class="mark"></div><div><h1>Inhouse by Namit Jain</h1><p>Turnkey hardware &amp; product development — concept catalog</p></div></div>
-<div class="act"><button class="ib" id="lb">Visitor sign-in</button><a class="ib" id="hdr_em" href="https://mail.google.com/mail/?view=cm&fs=1&to=namit.jain%40inhousebynamit.com" target="_blank" rel="noopener noreferrer">Email ↗</a><a class="ib" href="https://www.linkedin.com/in/namit-jain-8364ab200" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><button class="ib" id="th" aria-label="Toggle theme">Dark</button><button class="ib" id="co">Project brief <span class="cnt" id="cc">0</span></button></div></div></header>
+<div class="act"><button class="ib" id="hdr_call">Set up a discovery call</button><a class="ib" id="hdr_em" href="https://mail.google.com/mail/?view=cm&fs=1&to=namit.jain%40inhousebynamit.com" target="_blank" rel="noopener noreferrer">Email ↗</a><button class="ib" id="th" aria-label="Toggle theme">Light</button><button class="ib" id="co">Project brief <span class="cnt" id="cc">0</span></button><button class="ib" id="lb">Visitor sign-in</button></div></div></header>
 <section class="intro"><div class="shell"><div class="ig"><div><h2>Browse concepts across the stack, from PCB to silicon.</h2><p class="lede">Indicative development scopes this team can quote and build, for clients worldwide. Filter by discipline, add items to a brief, request a meeting, and send it via email.</p></div>
 <div class="stats"><div class="stat"><b id="s1">101</b><span>Concepts</span></div><div class="stat"><b>8</b><span>Disciplines</span></div><div class="stat"><b id="s3">12</b><span>Fields</span></div></div></div>
 <div class="notice">Quotes are issued in your currency. Defense, RF and cryptographic concepts are subject to export licensing (India SCOMET and your country's rules). Items tagged “Synthetic research” are educational models, not foundry-qualified designs.</div>
-<div class="vbar" id="vbar"><span id="vstatus">Guest session — sign in to get a ticket number and set up a discovery call.</span><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button class="lnk" id="call_open">Set up a discovery call</button><button class="lnk" id="vopen">Visitor sign-in</button><button class="lnk" id="vbar_out" hidden style="color:var(--red)">Sign out</button></div></div></div></section>
+<div class="vbar" id="vbar"><span id="vstatus">Guest session — sign in to get a ticket number and set up a discovery call.</span><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button class="lnk" id="vopen">Visitor sign-in</button><button class="lnk" id="vbar_out" hidden style="color:var(--red)">Sign out</button></div></div></div></section>
 <main class="shell"><aside><div class="sb">⌕<input type="search" id="q" placeholder="Search: LoRa, FPGA, humanoid…" aria-label="Search"></div>
 <div class="f"><h3>Category</h3><div id="cl"></div></div><div class="f"><h3>Complexity</h3><div class="chips" id="fc"></div></div><div class="f"><h3>Skill set</h3><div class="chips" id="fs"></div></div><div class="f"><h3>Application field</h3><div class="chips" id="ff"></div></div>
 <button class="lnk" id="clr">Clear all filters</button></aside>
 <section><div class="head"><span id="rc">101 concepts</span><button class="ib" id="ci">+ Submit a custom idea</button></div><div class="grid" id="g"></div></section></main>
-<footer><div class="shell"><p>Concepts are indicative scopes, not off-the-shelf products. Timelines run from kickoff to a working engineering prototype.</p><p>Send your brief, custom query, or meeting request via email to <a href="https://mail.google.com/mail/?view=cm&fs=1&to=namit.jain%40inhousebynamit.com" target="_blank" rel="noopener noreferrer">namit.jain@inhousebynamit.com</a>. Include your country so we can check export rules.</p></div></footer>
+<footer><div class="shell" style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap"><div><p>Concepts are indicative scopes, not off-the-shelf products. Timelines run from kickoff to a working engineering prototype.</p><p>Send your brief, custom query, or meeting request via email to <a href="https://mail.google.com/mail/?view=cm&fs=1&to=namit.jain%40inhousebynamit.com" target="_blank" rel="noopener noreferrer">namit.jain@inhousebynamit.com</a>. Include your country so we can check export rules.</p></div>
+<div class="sicons" aria-label="Direct contact links">
+  <a class="ib" href="https://mail.google.com/mail/?view=cm&fs=1&to=namit.jain%40inhousebynamit.com" target="_blank" rel="noopener noreferrer" aria-label="Email" title="Email namit.jain@inhousebynamit.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Email</span></a>
+  <a class="ib" href="https://www.linkedin.com/in/namit-jain-8364ab200" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>LinkedIn</span></a>
+  <a class="ib" id="wa_link" href="https://wa.me/?text=Hi%20Namit%2C%20I%20visited%20Inhouse%20by%20Namit%20Jain%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>WhatsApp</span></a>
+</div></div></footer>
 <div class="scrim" id="sc"></div>
 <aside class="drawer" id="dr" role="dialog" aria-label="Project brief"><div class="dh"><h3>Project brief</h3><button class="x" data-close aria-label="Close">✕</button></div><div class="db" id="db"></div>
 <div class="df"><button class="btn" id="gb" disabled>Generate project brief</button><button class="btn g" id="cb" disabled>Clear brief</button></div></aside>
@@ -197,8 +202,8 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--soft);fo
 (()=>{"use strict";
 const CFG={
   email:"namit.jain@inhousebynamit.com",
-  // Optional: paste a Web3Forms access key or Formspree endpoint URL here to send emails silently in the background on Save
-  web3FormsKey:"",
+  whatsappNumber:"", // Optional: add your country code + phone digits (e.g. "9198XXXXXXXX") for direct WhatsApp chat
+  web3FormsKey:"cb532a64-5309-4cbb-8c76-30b6e023aa14",
   formspreeUrl:""
 };
 const $=s=>document.querySelector(s),
@@ -389,7 +394,7 @@ $("#lf").onsubmit=async e=>{
 $("#vout").onclick=doSignOut;
 
 // Discovery Call flow: requires sign-in first
-$("#call_open").onclick=()=>{
+$("#hdr_call").onclick=()=>{
   if(!visitor||!visitor.name||!visitor.email){
     openLogin();
     return;
@@ -480,6 +485,7 @@ theme=t=>{t?document.documentElement.dataset.theme=t:delete document.documentEle
 $("#th").onclick=()=>{const n=dark()?"light":"dark";theme(n);try{localStorage.setItem("njc_theme",n)}catch(e){}};
 let st=null;try{st=localStorage.getItem("njc_theme")}catch(e){}theme(st);
 function fac(){chips($("#fc"),X,v=>v,S.x,"complexities");chips($("#fs"),Object.keys(SL),v=>SL[v],S.k,"skills");chips($("#ff"),F,v=>v,S.f,"fields")}
+if(CFG.whatsappNumber){$("#wa_link").href="https://wa.me/"+CFG.whatsappNumber.replace(/\D/g,"")+"?text="+encodeURIComponent("Hi Namit, I visited Inhouse by Namit Jain and would like to discuss a project.")}
 $("#s1").textContent=D.length;$("#s3").textContent=F.length;cats();fac();render();rc();syncVisitorUI();
 })();
 </script></body></html>
