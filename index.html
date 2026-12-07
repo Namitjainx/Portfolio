@@ -132,7 +132,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--soft);fo
 <section class="intro"><div class="shell"><div class="ig"><div><h2>Browse concepts across the stack, from PCB to silicon.</h2><p class="lede">Indicative development scopes this team can quote and build, for clients worldwide. Filter by discipline, add items to a brief, request a meeting, and send it via email.</p></div>
 <div class="stats"><div class="stat"><b id="s1">101</b><span>Concepts</span></div><div class="stat"><b>8</b><span>Disciplines</span></div><div class="stat"><b id="s3">12</b><span>Fields</span></div></div></div>
 <div class="notice">Quotes are issued in your currency. Defense, RF and cryptographic concepts are subject to export licensing (India SCOMET and your country's rules). Items tagged “Synthetic research” are educational models, not foundry-qualified designs.</div>
-<div class="vbar" id="vbar"><span id="vstatus">Guest session — sign in to attach your name/company, meeting time, and browsing activity to your email brief.</span><div style="display:flex;gap:12px;align-items:center"><button class="lnk" id="vopen">Sign in / Set meeting details</button><button class="lnk" id="vbar_out" hidden style="color:var(--red)">Sign out</button></div></div></div></section>
+<div class="vbar" id="vbar"><span id="vstatus">Guest session — sign in to get a ticket number and set up a discovery call.</span><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button class="lnk" id="call_open">Set up a discovery call</button><button class="lnk" id="vopen">Visitor sign-in</button><button class="lnk" id="vbar_out" hidden style="color:var(--red)">Sign out</button></div></div></div></section>
 <main class="shell"><aside><div class="sb">⌕<input type="search" id="q" placeholder="Search: LoRa, FPGA, humanoid…" aria-label="Search"></div>
 <div class="f"><h3>Category</h3><div id="cl"></div></div><div class="f"><h3>Complexity</h3><div class="chips" id="fc"></div></div><div class="f"><h3>Skill set</h3><div class="chips" id="fs"></div></div><div class="f"><h3>Application field</h3><div class="chips" id="ff"></div></div>
 <button class="lnk" id="clr">Clear all filters</button></aside>
@@ -142,12 +142,11 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--soft);fo
 <aside class="drawer" id="dr" role="dialog" aria-label="Project brief"><div class="dh"><h3>Project brief</h3><button class="x" data-close aria-label="Close">✕</button></div><div class="db" id="db"></div>
 <div class="df"><button class="btn" id="gb" disabled>Generate project brief</button><button class="btn g" id="cb" disabled>Clear brief</button></div></aside>
 
-<!-- Visitor Login & Meeting Setup Modal -->
-<div class="mw" id="m0"><div class="modal" role="dialog" aria-modal="true"><div class="mh"><div><h3>Visitor sign-in &amp; meeting setup</h3><p>Saved locally in your browser and included in your prepared email to namit.jain@inhousebynamit.com when you click Send.</p></div><button class="x" data-close>✕</button></div>
+<!-- Visitor Login Modal -->
+<div class="mw" id="m0"><div class="modal" role="dialog" aria-modal="true"><div class="mh"><div><h3>Visitor sign-in</h3><p>When you save, your profile and ticket number are sent to namit.jain@inhousebynamit.com.</p></div><button class="x" data-close>✕</button></div>
 <form id="lf"><div class="two"><div class="fl"><label for="vn">Your name</label><input id="vn" required placeholder="e.g. Priya Sharma"></div><div class="fl"><label for="ve">Your email</label><input id="ve" type="email" required placeholder="priya@company.com"></div></div>
 <div class="two"><div class="fl"><label for="vc">Company / Organization</label><input id="vc" placeholder="Optional"></div><div class="fl"><label for="vctry">Country</label><input id="vctry" placeholder="e.g. India, USA, Germany"></div></div>
-<div class="two"><div class="fl"><label for="vdt">Preferred meeting date</label><input id="vdt" type="date"></div><div class="fl"><label for="vtm">Preferred time</label><input id="vtm" type="time" value="16:00"></div></div>
-<div class="two"><div class="fl"><label for="vtz">Timezone</label><select id="vtz">
+<div class="fl"><label for="vtz">Timezone</label><select id="vtz">
   <option value="IST (UTC+05:30)">IST — India Standard Time (UTC+05:30)</option>
   <option value="UTC (UTC+00:00)">UTC — Coordinated Universal Time (UTC+00:00)</option>
   <option value="EST/EDT (America/New_York)">EST / EDT — US Eastern (UTC-05:00 / -04:00)</option>
@@ -160,9 +159,28 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--soft);fo
   <option value="SGT (Asia/Singapore)">SGT — Singapore (UTC+08:00)</option>
   <option value="JST (Asia/Tokyo)">JST — Japan Standard Time (UTC+09:00)</option>
   <option value="AEST/AEDT (Australia/Sydney)">AEST / AEDT — Australia Eastern (UTC+10:00 / +11:00)</option>
-</select></div><div class="fl"><label for="vmt">Meeting format</label><select id="vmt"><option value="Google Meet / Zoom">Google Meet / Zoom</option><option value="Phone / Audio Call">Phone / Audio Call</option><option value="Email Async Review">Email Async Review</option></select></div></div>
-<label class="chk"><input type="checkbox" id="vtr" checked><span>Include my session browsing activity (filters, searches, viewed/selected concepts, and time spent) in the prepared email so Namit has context before our call.</span></label>
-<div class="acts"><button class="btn">Save visitor profile</button><button type="button" class="btn g" id="vout">Sign out / Clear</button><button type="button" class="btn g" data-close>Cancel</button></div></form></div></div>
+</select></div>
+<label class="chk"><input type="checkbox" id="vtr" checked><span>Include my session browsing activity (filters, searches, selected concepts, and time spent) in emails.</span></label>
+<div class="acts"><button class="btn">Save</button><button type="button" class="btn g" id="vout">Sign out / Clear</button><button type="button" class="btn g" data-close>Cancel</button></div></form></div></div>
+
+<!-- Discovery Call Modal (Requires Sign-In First) -->
+<div class="mw" id="m_call"><div class="modal" role="dialog" aria-modal="true"><div class="mh"><div><h3>Set up a discovery call</h3><p id="call_sub">Schedule a call slot under your visitor ticket.</p></div><button class="x" data-close>✕</button></div>
+<form id="callf"><div class="two"><div class="fl"><label for="cdt">Preferred date</label><input id="cdt" type="date" required></div><div class="fl"><label for="ctm">Preferred time</label><input id="ctm" type="time" required value="16:00"></div></div>
+<div class="two"><div class="fl"><label for="ctz">Timezone</label><select id="ctz">
+  <option value="IST (UTC+05:30)">IST — India Standard Time (UTC+05:30)</option>
+  <option value="UTC (UTC+00:00)">UTC — Coordinated Universal Time (UTC+00:00)</option>
+  <option value="EST/EDT (America/New_York)">EST / EDT — US Eastern (UTC-05:00 / -04:00)</option>
+  <option value="CST/CDT (America/Chicago)">CST / CDT — US Central (UTC-06:00 / -05:00)</option>
+  <option value="MST/MDT (America/Denver)">MST / MDT — US Mountain (UTC-07:00 / -06:00)</option>
+  <option value="PST/PDT (America/Los_Angeles)">PST / PDT — US Pacific (UTC-08:00 / -07:00)</option>
+  <option value="GMT/BST (Europe/London)">GMT / BST — UK / London (UTC+00:00 / +01:00)</option>
+  <option value="CET/CEST (Europe/Berlin)">CET / CEST — Central Europe (UTC+01:00 / +02:00)</option>
+  <option value="GST (Asia/Dubai)">GST — Gulf / Dubai (UTC+04:00)</option>
+  <option value="SGT (Asia/Singapore)">SGT — Singapore (UTC+08:00)</option>
+  <option value="JST (Asia/Tokyo)">JST — Japan Standard Time (UTC+09:00)</option>
+  <option value="AEST/AEDT (Australia/Sydney)">AEST / AEDT — Australia Eastern (UTC+10:00 / +11:00)</option>
+</select></div><div class="fl"><label for="cnote">Topic / Notes (optional)</label><input id="cnote" placeholder="Brief agenda or project focus"></div></div>
+<div class="acts"><button class="btn">Confirm &amp; send call slot</button><button type="button" class="btn g" data-close>Cancel</button></div></form></div></div>
 
 <!-- Custom Idea Modal -->
 <div class="mw" id="m1"><div class="modal" role="dialog" aria-modal="true"><div class="mh"><div><h3>Submit a custom idea</h3><p>Static sites cannot send email silently on their own—we prepare a structured message with your details and browsing log to send via email.</p></div><button class="x" data-close>✕</button></div>
@@ -177,7 +195,12 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--soft);fo
 <textarea class="out" id="ot" readonly></textarea><div class="acts"><a class="btn" id="gm" target="_blank" rel="noopener noreferrer" hidden>Open in Gmail ↗</a><a class="btn g" id="ol" target="_blank" rel="noopener noreferrer" hidden>Open in Outlook ↗</a><button class="btn g" id="cp">Copy text</button><button class="btn g" id="dl">Download .txt</button></div><div class="st" id="so">Copied.</div></div></div>
 <script>
 (()=>{"use strict";
-const CFG={email:"namit.jain@inhousebynamit.com"};
+const CFG={
+  email:"namit.jain@inhousebynamit.com",
+  // Optional: paste a Web3Forms access key or Formspree endpoint URL here to send emails silently in the background on Save
+  web3FormsKey:"",
+  formspreeUrl:""
+};
 const $=s=>document.querySelector(s),
 C={solar:["Solarpunk & Clean Energy","SPC","M0 12h4M20 12h4M12 0v4M12 20v4M4 4l3 3M17 17l3 3M4 20l3-3M17 7l3-3M12 8a4 4 0 100 8 4 4 0 000-8z"],
 defense:["Defense, Aerospace & Tactical","DAT","M12 1l9 4v7c0 6-4 9-9 11C7 21 3 18 3 12V5z M12 7v10M7 12h10"],
@@ -191,36 +214,41 @@ K={};Object.keys(C).forEach(k=>K[C[k][1]]=k);
 const X=["Entry","Intermediate","Advanced","Frontier"],
 SL={PCB:"PCB Design",FW:"Firmware",CAD:"CAD / Mechanical",SW:"Software & Cloud",VLSI:"VLSI / FPGA",RF:"RF & Wireless",OPT:"Optics & Imaging",PWR:"Power Electronics",AI:"Edge AI / ML",CERT:"Compliance & Cert"},
 SYN=["VSF-11","VSF-12"],
-// id|name|complexity|skills|fields|description|time
 D=`SPC-01|Dual-Axis Solar Tracker Node|1|PCB,FW,PWR|Energy,Agriculture|MPPT stage, sun-position algorithm, LoRa uplink|6–9 wks\nSPC-02|Atmospheric Water Harvester Controller|2|FW,PWR,SW|Energy,Agriculture|Dew-point adaptive desiccant or Peltier cycling|10–14 wks\nSPC-03|Micro-Hydro Pico-Generator Controller|1|PCB,FW,PWR|Energy|Flow sensing, charge stage, load-dump protection|8–12 wks\nSPC-04|Soil Biome Sensor Mesh Node|0|PCB,FW,RF|Agriculture|NPK, moisture, EC probe on solar LoRaWAN node|4–6 wks\nSPC-05|Wearable Kinetic Energy Harvester|2|PCB,FW,PWR,CAD|Energy,Consumer|Piezo plus electromagnetic hybrid, supercap buffer|8–11 wks\nSPC-06|Composting Digester Controller|1|FW,SW,PWR|Energy,Agriculture|Temperature, O2, moisture PID, methane valve sequencing|8–10 wks\nSPC-07|Floating Solar Buoy Telemetry Unit|2|PCB,FW,RF,OPT|Energy,Marine|Water, algae and soiling sensing, satellite or cellular link|10–14 wks\nSPC-08|Fence-Line Wind-Vibration Harvester|3|PCB,FW,PWR,CAD|Energy,Industrial|Micro VAWT plus piezo powering remote sensor nodes|10–15 wks\nSPC-09|Rainwater Harvesting Controller|0|FW,SW|Energy,Agriculture|Ultrasonic level, first-flush diversion, app reporting|5–7 wks\nSPC-10|Microgrid Active-Balancing BMS|3|PCB,FW,PWR,CERT|Energy,Industrial|Second-life packs, mesh state-of-health reporting|12–16 wks\nSPC-11|VAWT MPPT Charge Controller|1|PCB,FW,PWR|Energy|Torque-curve MPPT with dump-load protection|6–9 wks\nSPC-12|Solar Beehive Health Monitor|1|PCB,FW,RF,OPT|Agriculture,Energy|Weight, temperature, acoustic swarm-precursor alerts|6–8 wks\nSPC-13|Sodium-Ion Battery Pack BMS|2|PCB,FW,PWR,CERT|Energy|BMS tuned to sodium-ion voltage and thermal behavior|10–14 wks\nSPC-14|Grid-Forming Inverter Controller|3|PCB,FW,PWR,CERT|Energy,Industrial|Virtual-inertia control for microgrid inverters|14–20 wks\nDAT-01|Anti-Jamming GPS Receiver Front-End|3|PCB,RF,FW,CERT|Defense,Aerospace|Multi-element antenna front-end with null-steering firmware|16–24 wks\nDAT-02|Encrypted Mesh Telemetry Beacon|2|PCB,FW,RF,CERT|Defense|TDMA LoRa mesh, AES-256, low duty-cycle sleep|10–14 wks\nDAT-03|Drone Swarm Mission Controller|3|FW,SW,AI|Defense,Robotics,Aerospace|MAVLink swarm planning, formation and collision avoidance|16–20 wks\nDAT-04|Gimbal-Stabilized Thermal/IR Tracker|3|OPT,FW,AI,CAD|Defense,Aerospace|LWIR core, 2-axis gimbal, edge-AI target lock|18–26 wks\nDAT-05|Encrypted LoRa/FHSS Transceiver Module|2|PCB,RF,FW,CERT|Defense|Frequency hopping with per-session key rotation|10–14 wks\nDAT-06|Underwater Acoustic Transponder|2|PCB,FW,RF|Defense,Marine|USBL-compatible, low-power AUV tracking and recovery|12–18 wks\nDAT-07|Ruggedized Tactical Radio Relay Pack|1|PCB,RF,CAD,CERT|Defense|Backpack mesh relay, shock and ingress protection|10–14 wks\nDAT-08|Low-Emission Tracking Logger|2|PCB,FW,RF|Defense|IMU and GPS logger with burst-mode transmission|8–12 wks\nDAT-09|Counter-UAS RF Spectrum Sensor Node|3|PCB,RF,FW,AI|Defense,Security|Classifies drone control and video-link signatures|14–20 wks\nDAT-10|Ballistic-Shock Flight Data Recorder|3|PCB,FW,CAD,CERT|Defense,Aerospace|Crash-survivable logger in shock-isolated housing|16–22 wks\nDAT-11|Secure Key-Fill Device|3|PCB,FW,CERT|Defense|Handheld key loader, tamper-evident, zeroize on intrusion|12–18 wks\nDAT-12|Man-Portable EW Spectrum Analyzer|2|PCB,RF,FW,SW|Defense,Security|Jamming detection front-end with rugged tablet UI|14–18 wks\nDAT-13|Cubesat Flight Computer (Rad-Tolerant)|3|PCB,FW,CERT|Aerospace|Radiation-tolerant design, watchdogs, fault-tolerant boot|16–24 wks\nRMD-01|Modular BLDC FOC ESC|1|PCB,FW,PWR|Robotics|Field-oriented control with CAN daisy-chaining|6–10 wks\nRMD-02|ROS2 Edge-AI Rover Controller|3|FW,SW,AI,CAD|Robotics,Industrial|Companion carrier with LIDAR and stereo vision fusion|14–20 wks\nRMD-03|Hexapod Walking Platform Controller|2|PCB,FW,CAD|Robotics|18-servo inverse kinematics and gait generation|10–14 wks\nRMD-04|Haptic Force-Feedback Teleop Wand|3|PCB,FW,CAD|Robotics,Healthcare|Torque and contact feedback from remote manipulators|14–18 wks\nRMD-05|Mini VTOL Flight Controller|2|PCB,FW,CAD|Robotics,Aerospace|ArduPilot-derived tilt-rotor mixing, stable transitions|10–14 wks\nRMD-06|Pipe/Duct Inspection Crawler|1|PCB,FW,CAD,OPT|Industrial,Robotics|Tracked chassis with borescope gimbal camera|10–14 wks\nRMD-07|Force-Sensing Gripper End Effector|2|PCB,FW,CAD|Robotics,Industrial|Strain-gauge fingers, closed-loop grasp force|10–13 wks\nRMD-08|Autonomous Surface Vessel Nav Hub|3|PCB,FW,SW,RF|Robotics,Marine|GPS, IMU, sonar fusion with shore link|14–20 wks\nRMD-09|Precision Seeding Robot Controller|2|PCB,FW,CAD|Agriculture,Robotics|Seed metering, depth control, RTK row-following|12–16 wks\nRMD-10|Warehouse AGV SLAM Controller|3|PCB,FW,SW,AI|Industrial,Robotics|Line-following plus LIDAR SLAM, mixed routes|14–18 wks\nRMD-11|Exoskeleton Joint Actuator Module|3|PCB,FW,PWR,CAD|Healthcare,Robotics|BLDC, harmonic drive, strain-based torque sensing|16–22 wks\nRMD-12|ROV Thruster & Tether Comms Controller|2|PCB,FW,PWR,RF|Marine,Robotics|Multi-thruster driver, power-line tether comms, 100m|12–16 wks\nRMD-13|Open-Source Humanoid Platform|3|PCB,FW,SW,CAD,AI|Robotics|Full-body actuator and controller stack, 20–30 DoF|20–30 wks\nRMD-14|Humanoid Dexterous Hand|3|PCB,FW,CAD|Robotics,Healthcare|Tendon or linkage fingers with tactile fingertips|16–22 wks\nRMD-15|Quasi-Direct-Drive Leg Actuator|3|PCB,FW,PWR,CAD|Robotics|Low-ratio backdrivable actuator with FOC drive|14–20 wks\nRMD-16|Fixed-Wing Drone Remote ID Module|2|PCB,FW,RF,CERT|Robotics,Aerospace|Broadcast Remote ID module for fixed-wing airframes|8–12 wks\nCEG-01|RISC-V Handheld Retro Console|2|PCB,FW,SW,CAD|Consumer|Open handheld, emulator-friendly GPIO, swappable battery|12–16 wks\nCEG-02|Wearable Health Platform|3|PCB,FW,SW,CERT|Consumer,Healthcare|PPG, SpO2, single-lead ECG, wellness compliance path|14–20 wks\nCEG-03|Hot-Swap Mechanical Macropad|0|PCB,FW,CAD|Consumer|QMK firmware, hot-swap sockets, per-key RGB|4–6 wks\nCEG-04|E-Paper Dynamic Badge|0|PCB,FW|Consumer,Smart City|BLE updates, NFC pairing, near-zero standby|5–7 wks\nCEG-05|Open-Hardware Fitness Ring|2|PCB,FW,CAD|Consumer,Healthcare|Accelerometer and PPG core, multi-day battery|12–16 wks\nCEG-06|Eurorack Groovebox Module|1|PCB,FW,SW|Consumer|DSP synth and sequencer with MIDI and CV|8–12 wks\nCEG-07|Smart Pet Feeder & Tracker Collar|1|PCB,FW,SW|Consumer|Feeder scheduling plus GPS/BLE collar geofencing|8–11 wks\nCEG-08|Portable Radiation Dosimeter|2|PCB,FW,CERT|Consumer,Industrial|Geiger-Muller, dose logging, alert thresholds|8–12 wks\nCEG-09|BLE Mesh Smart Lighting Puck|0|PCB,FW,SW|Consumer,Smart City|Scene grouping and voice-assistant bridges|5–8 wks\nCEG-10|Hall-Effect Analog Keyboard|2|PCB,FW,CAD|Consumer|Per-key actuation tuning, rapid-trigger firmware|10–14 wks\nCEG-11|Smart Glasses AR Optics + Compute Module|3|PCB,OPT,FW,CAD|Consumer|Waveguide display, compact compute, thermal budget|18–26 wks\nSSE-01|Edge-AI Camera Module (NPU)|3|PCB,OPT,AI,FW|Security,Smart City|On-device detection, metadata-only streaming|12–16 wks\nSSE-02|Acoustic Threat Detection Node|3|PCB,FW,AI,RF|Security,Defense|Mic array classifies and geolocates impulsive sounds|14–18 wks\nSSE-03|FMCW Perimeter Radar Unit|3|PCB,RF,FW,AI|Security,Industrial|Radar fusion rejecting weather and wildlife alarms|14–20 wks\nSSE-04|Anonymized People-Counting Camera|2|PCB,OPT,AI|Security,Smart City|Pose-based counting, raw imagery discarded|10–14 wks\nSSE-05|LPR Edge Appliance|2|PCB,OPT,AI,FW|Security,Smart City|Plate recognition at the edge for access control|12–16 wks\nSSE-06|On-Device Re-ID Smart Doorbell|1|PCB,OPT,FW,SW|Security,Consumer|Local repeat-visitor recognition, no cloud face database|10–13 wks\nSSE-07|Fiber-Optic Fence Intrusion Interface|2|PCB,OPT,FW|Security|Classifies cut, climb and cross by vibration signature|12–16 wks\nSSE-08|RF Bug Sweep & NLJD Probe|3|PCB,RF,FW|Security,Defense|Wideband sweep plus nonlinear-junction detection|14–18 wks\nSSE-09|Multi-Factor Access Control Reader|1|PCB,FW,SW,CERT|Security,Industrial|RFID, BLE proximity, PIN, tamper logging|8–12 wks\nSSE-10|Drone Detection Sensor Fusion Node|3|PCB,RF,OPT,AI|Security,Defense|Acoustic, RF and optical cues cut false positives|14–20 wks\nSSE-11|Tiny-LLM On-Device Voice Assistant Board|3|PCB,FW,AI,SW|Security,Consumer|Sub-3B model on an NPU, fully offline|14–20 wks\nIIS-01|Energy-Harvesting Vibration Sensor|2|PCB,FW,PWR|Industrial|Self-powered predictive-maintenance sensing|10–14 wks\nIIS-02|Modbus-to-Cloud Gateway|1|PCB,FW,SW|Industrial|RS-485 and Modbus bridged to MQTT|8–12 wks\nIIS-03|Revenue-Grade Smart Power Meter|3|PCB,FW,PWR,CERT|Industrial,Energy|CT-based single/three-phase, billing accuracy|14–18 wks\nIIS-04|BACnet HVAC Automation Node|1|PCB,FW,SW|Industrial,Smart City|Native BACnet damper and actuator control|8–12 wks\nIIS-05|Cold-Chain Cellular Logger|2|PCB,FW,RF,CERT|Industrial|Temperature, humidity, shock, cellular reporting|10–14 wks\nIIS-06|Water Pump Telemetry Unit|1|PCB,FW,SW|Industrial|Flow, pressure, fault status for rural networks|10–13 wks\nIIS-07|Structural Health Strain Mesh Node|3|PCB,FW,RF|Industrial,Aerospace|Wireless strain gauges logging fatigue cycles|12–18 wks\nIIS-08|Machine Vision Trigger & Light Controller|1|PCB,FW,OPT|Industrial|Strobe and camera timing for inline inspection|8–11 wks\nIIS-09|BLE Geofenced Asset Tracker|0|PCB,FW,RF|Industrial|Long-life tag, anchor positioning, geofence alerts|5–8 wks\nIIS-10|Ultrasonic Air-Leak Detector|1|PCB,FW,OPT|Industrial,Energy|Quantifies compressed-air leak flow|8–11 wks\nIIS-11|Matter/Thread Smart-Home Gateway|2|PCB,FW,SW,CERT|Consumer,Smart City|Thread border router with Matter bridging|10–14 wks\nIIS-12|Post-Quantum Secure Element Board|3|PCB,FW,CERT|Security,Industrial|Secure element with post-quantum signature support|14–20 wks\nVSF-01|ReRAM/SRAM Memory Controller Macro|3|VLSI|Semiconductor|Bus-to-array controller for low-power edge SoCs|16–24 wks\nVSF-02|RISC-V Softcore FPGA Accelerator|2|VLSI,FW|Semiconductor,Robotics|RV32IMC with custom ISA extensions, real-time loops|14–20 wks\nVSF-03|SkyWater 130nm Mixed-Signal Tapeout|3|VLSI,CERT|Semiconductor|Open-PDK sensor front-end, schematic to GDSII|20–30 wks\nVSF-04|ASIC Peripheral IP Block|2|VLSI|Semiconductor|SPI/I2C/UART RTL with bus wrapper and test-bench|10–16 wks\nVSF-05|FPGA Real-Time Image ISP Pipeline|3|VLSI,OPT,FW|Semiconductor,Consumer|Bayer-to-RGB pipeline for low-latency cameras|16–22 wks\nVSF-06|INT8 Systolic-Array NN Tile|3|VLSI,AI|Semiconductor|Parameterized INT8 inference tile for FPGA or ASIC|18–26 wks\nVSF-07|Glitch-Free Clock & Reset IP|2|VLSI|Semiconductor|PLL wrapper, glitch-free mux, synchronized resets|8–12 wks\nVSF-08|Zynq UltraScale+ Prototyping Board|2|PCB,VLSI,FW|Semiconductor|Carrier for pre-silicon validation of custom IP|12–16 wks\nVSF-09|PUF Security IP Block|3|VLSI,CERT|Semiconductor,Security|Silicon-rooted identity and key generation|14–20 wks\nVSF-10|Always-On Wake-Word ASIC Front-End|3|VLSI,AI,FW|Semiconductor,Consumer|Ultra-low-power trigger keeping host SoC asleep|16–24 wks\nVSF-11|28nm-Class Synthetic PDK Model|3|VLSI|Semiconductor|Educational PDK model for flow research. Not a foundry PDK|12–20 wks\nVSF-12|28nm-Class Memory/SerDes IP Study|3|VLSI|Semiconductor|Block-level IP studies on the synthetic PDK|14–22 wks\nVSF-13|IHP SG13G2 BiCMOS RF Front-End|3|VLSI,RF|Semiconductor|Open-PDK BiCMOS RF block to tapeout|20–30 wks\nVSF-14|Chiplet Die-to-Die Interface IP|3|VLSI|Semiconductor|UCIe-style link layer and PHY-model IP|18–26 wks\nECD-01|IP67/IP68 Rugged Enclosure Family|1|CAD,CERT|Industrial,Defense|Parametric family, gasket seating, three size classes|8–12 wks\nECD-02|Heat-Pipe Thermal Housing|2|CAD,PWR|Industrial,Consumer|Fanless 15–30W sealed edge-compute housing|8–12 wks\nECD-03|Snap-Fit Ergonomic Handheld Shell|0|CAD|Consumer|Fastener-free two-shot-ready shell, soft-touch grip|5–8 wks\nECD-04|3D-Printable DFM Prototype Chassis|0|CAD|Consumer,Industrial|FDM/SLA friendly, clear path to injection tooling|3–5 wks\nECD-05|EMI-Shielded Die-Cast RF Enclosure|2|CAD,RF,CERT|Defense,Semiconductor|Gasketed shielding, below-cutoff waveguide vents|8–12 wks\nECD-06|Modular DIN-Rail Housing|0|CAD,CERT|Industrial|Snap-to-rail family for panel controllers|5–8 wks\nECD-07|Underwater ROV Pressure Housing|3|CAD,CERT|Marine,Robotics|Acrylic-aluminum hybrid rated to 100m|10–14 wks\nECD-08|Wearable Strap & Charging Dock|1|CAD|Consumer,Healthcare|Skin-safe strap and pogo-pin dock|6–9 wks\nECD-09|Vibration-Damped FC Mount|1|CAD|Aerospace,Robotics|Elastomer tray reducing IMU vibration noise|4–6 wks\nECD-10|Tool-Less Field-Serviceable Camera Housing|2|CAD,CERT|Security,Industrial|Tool-free lens swaps keeping IP66 sealing|6–9 wks`
 .split("\n").map(l=>{const[id,n,x,k,f,d,t]=l.split("|");return{id,n,c:K[id.slice(0,3)],x:+x,k:k.split(","),f:f.split(","),d,t}});
 const S={q:"",cat:null,x:new Set,k:new Set,f:new Set},F=[...new Set(D.flatMap(i=>i.f))].sort();
 let cart=[];try{cart=JSON.parse(localStorage.getItem("njc_cart_v1")||"[]").filter(i=>D.some(d=>d.id===i))}catch(e){}
 const save=()=>{try{localStorage.setItem("njc_cart_v1",JSON.stringify(cart))}catch(e){}};
 
-// Visitor profile & session browsing telemetry
-const startTs=Date.now();
+// Ticket generator & visitor profile
+const genTicket=()=>"IH-"+Math.floor(100000+Math.random()*900000);
 let visitor=null;
 try{visitor=JSON.parse(localStorage.getItem("njc_visitor_v1")||"null")}catch(e){}
+if(visitor&&!visitor.ticket){visitor.ticket=genTicket()}
+
+const startTs=Date.now();
 const B={searches:[],categories:[],complexities:[],skills:[],fields:[],addedIds:[]};
 const logEvent=(bucket,val)=>{if(!val)return;if(!B[bucket].includes(val))B[bucket].push(val)};
 const saveVisitor=()=>{try{if(visitor)localStorage.setItem("njc_visitor_v1",JSON.stringify(visitor));else localStorage.removeItem("njc_visitor_v1")}catch(e){}};
 
+function ticketHeader(){
+  return visitor&&visitor.ticket?`Ticket: ${visitor.ticket}`:"Ticket: Guest (not signed in)";
+}
+
 function syncVisitorUI(){
   const lb=$("#lb"),st=$("#vstatus"),vo=$("#vopen"),vbo=$("#vbar_out");
   if(visitor&&visitor.name&&visitor.email){
-    lb.textContent=visitor.name;
+    lb.textContent=`${visitor.name} (${visitor.ticket})`;
     lb.classList.add("on");
-    const tzShort=visitor.tz?visitor.tz.split(" ")[0]:"";
-    const mInfo=visitor.date||visitor.time?` · Meeting: ${visitor.date||"TBD"} ${visitor.time||""} ${tzShort} (${visitor.mode||"Call"})`:"";
-    st.innerHTML=`Signed in as <strong>${visitor.name}</strong> (${visitor.email})${mInfo}`;
-    vo.textContent="Edit meeting / details";
+    const callInfo=visitor.call?` · Discovery call: ${visitor.call.date} at ${visitor.call.time} (${visitor.call.tz})`:"";
+    st.innerHTML=`<strong>${visitor.ticket}</strong> · Signed in as <strong>${visitor.name}</strong> (${visitor.email})${callInfo}`;
+    vo.textContent="Edit profile";
     vbo.hidden=false;
   }else{
     lb.textContent="Visitor sign-in";
     lb.classList.remove("on");
-    st.textContent="Guest session — sign in to attach your name/company, meeting time, and browsing activity to your email brief.";
-    vo.textContent="Sign in / Set meeting details";
+    st.textContent="Guest session — sign in to get a ticket number and set up a discovery call.";
+    vo.textContent="Visitor sign-in";
     vbo.hidden=true;
   }
 }
@@ -238,11 +266,13 @@ function buildActivitySummary(){
 
   const lines=[
     "VISITOR & SESSION SUMMARY",
+    ticketHeader(),
     "Visitor Name: "+(visitor&&visitor.name?visitor.name:"Guest (not signed in)"),
     "Visitor Email: "+(visitor&&visitor.email?visitor.email:"Not provided"),
     "Company: "+(visitor&&visitor.company?visitor.company:"—"),
     "Country: "+(visitor&&visitor.country?visitor.country:"—"),
-    "Meeting Request: "+(visitor&&(visitor.date||visitor.time)?`${visitor.date||"Flexible"} | ${visitor.time||"Flexible"} ${visitor.tz||""} | ${visitor.mode||"Call"}`:"None set"),
+    "Timezone: "+(visitor&&visitor.tz?visitor.tz:"—"),
+    "Discovery Call Slot: "+(visitor&&visitor.call?`${visitor.call.date} at ${visitor.call.time} (${visitor.call.tz}) — ${visitor.call.note||"No agenda note"}`:"Not scheduled"),
     "Session Duration: "+dur,
     "Active Filters: "+(activeFilters.length?activeFilters.join(" | "):"None"),
     "Categories Browsed: "+(B.categories.length?B.categories.join(", "):"None"),
@@ -252,6 +282,43 @@ function buildActivitySummary(){
     "Concepts Added in Session: "+(B.addedIds.length?B.addedIds.join(", "):"None")
   ];
   return lines.join("\n");
+}
+
+// Background dispatch if configured (Web3Forms / Formspree) + email compose fallback
+async function dispatchToZoho(subject, bodyText){
+  const payloadText=bodyText;
+  if(CFG.web3FormsKey){
+    try{
+      await fetch("https://api.web3forms.com/submit",{
+        method:"POST",
+        headers:{"Content-Type":"application/json","Accept":"application/json"},
+        body:JSON.stringify({
+          access_key:CFG.web3FormsKey,
+          subject:subject,
+          from_name:visitor&&visitor.name?visitor.name:"Website Visitor",
+          replyto:visitor&&visitor.email?visitor.email:CFG.email,
+          to:CFG.email,
+          message:payloadText
+        })
+      });
+      return true;
+    }catch(e){return false}
+  }
+  if(CFG.formspreeUrl){
+    try{
+      await fetch(CFG.formspreeUrl,{
+        method:"POST",
+        headers:{"Content-Type":"application/json","Accept":"application/json"},
+        body:JSON.stringify({
+          _subject:subject,
+          email:visitor&&visitor.email?visitor.email:CFG.email,
+          message:payloadText
+        })
+      });
+      return true;
+    }catch(e){return false}
+  }
+  return false;
 }
 
 const art=c=>`<svg viewBox="0 0 300 56" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path opacity=".5" d="M0 28H60L75 12H150L165 44H210" /><circle cx="60" cy="28" r="3"/><circle cx="165" cy="44" r="3"/><g transform="translate(236 16) scale(1.2)"><path d="${C[c][2]}"/></g></svg>`,
@@ -279,9 +346,7 @@ const openLogin=()=>{
   if(visitor){
     $("#vn").value=visitor.name||"";$("#ve").value=visitor.email||"";
     $("#vc").value=visitor.company||"";$("#vctry").value=visitor.country||"";
-    $("#vdt").value=visitor.date||"";$("#vtm").value=visitor.time||"16:00";
     if(visitor.tz)$("#vtz").value=visitor.tz;
-    $("#vmt").value=visitor.mode||"Google Meet / Zoom";
     $("#vtr").checked=visitor.track!==false;
   }
   T("#m0",true);
@@ -290,22 +355,83 @@ const doSignOut=()=>{visitor=null;saveVisitor();$("#lf").reset();$("#vtr").check
 $("#lb").onclick=openLogin;
 $("#vopen").onclick=openLogin;
 $("#vbar_out").onclick=doSignOut;
-$("#lf").onsubmit=e=>{
+
+$("#lf").onsubmit=async e=>{
   e.preventDefault();
+  const prevTicket=visitor&&visitor.ticket?visitor.ticket:genTicket();
+  const prevCall=visitor&&visitor.call?visitor.call:null;
   visitor={
+    ticket:prevTicket,
     name:$("#vn").value.trim(),
     email:$("#ve").value.trim(),
     company:$("#vc").value.trim(),
     country:$("#vctry").value.trim(),
-    date:$("#vdt").value,
-    time:$("#vtm").value.trim(),
     tz:$("#vtz").value,
-    mode:$("#vmt").value,
-    track:$("#vtr").checked
+    track:$("#vtr").checked,
+    call:prevCall
   };
-  saveVisitor();syncVisitorUI();closeAll();
+  saveVisitor();syncVisitorUI();
+
+  const subj=`[${visitor.ticket}] New Visitor Sign-In — ${visitor.name}`;
+  const loginBody=[
+    "VISITOR SIGN-IN RECORD",
+    "Ticket Number: "+visitor.ticket,
+    "Name: "+visitor.name,
+    "Email: "+visitor.email,
+    "Company: "+(visitor.company||"—"),
+    "Country: "+(visitor.country||"—"),
+    "Timezone: "+visitor.tz
+  ].join("\n");
+
+  const sentDirect=await dispatchToZoho(subj, loginBody);
+  show(`Visitor saved (${visitor.ticket})`, loginBody + (sentDirect ? "\n\n[Sent automatically to namit.jain@inhousebynamit.com]" : ""), subj);
 };
 $("#vout").onclick=doSignOut;
+
+// Discovery Call flow: requires sign-in first
+$("#call_open").onclick=()=>{
+  if(!visitor||!visitor.name||!visitor.email){
+    openLogin();
+    return;
+  }
+  $("#call_sub").textContent=`Ticket ${visitor.ticket} · ${visitor.name} (${visitor.email})`;
+  if(visitor.tz)$("#ctz").value=visitor.tz;
+  if(visitor.call){
+    $("#cdt").value=visitor.call.date||"";
+    $("#ctm").value=visitor.call.time||"16:00";
+    $("#cnote").value=visitor.call.note||"";
+  }
+  T("#m_call",true);
+};
+
+$("#callf").onsubmit=async e=>{
+  e.preventDefault();
+  if(!visitor||!visitor.name||!visitor.email){openLogin();return;}
+  visitor.call={
+    date:$("#cdt").value,
+    time:$("#ctm").value,
+    tz:$("#ctz").value,
+    note:$("#cnote").value.trim()
+  };
+  saveVisitor();syncVisitorUI();
+
+  const subj=`[${visitor.ticket}] Discovery Call Request — ${visitor.name} (${visitor.call.date} ${visitor.call.time})`;
+  const callBody=[
+    "DISCOVERY CALL REQUEST",
+    "Ticket Number: "+visitor.ticket,
+    "Visitor Name: "+visitor.name,
+    "Visitor Email: "+visitor.email,
+    "Company: "+(visitor.company||"—"),
+    "Country: "+(visitor.country||"—"),
+    "Preferred Date: "+visitor.call.date,
+    "Preferred Time: "+visitor.call.time,
+    "Timezone: "+visitor.call.tz,
+    "Agenda / Notes: "+(visitor.call.note||"—")
+  ].join("\n");
+
+  const sentDirect=await dispatchToZoho(subj, callBody);
+  show(`Discovery call (${visitor.ticket})`, callBody + (sentDirect ? "\n\n[Sent automatically to namit.jain@inhousebynamit.com]" : ""), subj);
+};
 
 function show(title,text,subj){
   const includeTrack=!visitor||visitor.track!==false;
@@ -326,23 +452,25 @@ $("#dl").onclick=()=>{
 };
 const day=()=>new Date().toISOString().slice(0,10);
 $("#gb").onclick=()=>{
+  const tkt=visitor&&visitor.ticket?` [${visitor.ticket}]`:"";
   const ctry=(visitor&&visitor.country)||"";
-  const L=["PROJECT BRIEF","Inhouse by Namit Jain — Concept Catalog","Date: "+day(),"Country: "+ctry,"","Selected concepts ("+cart.length+"):",""];
+  const L=["PROJECT BRIEF","Inhouse by Namit Jain — Concept Catalog",ticketHeader(),"Date: "+day(),"Country: "+ctry,"","Selected concepts ("+cart.length+"):",""];
   cart.forEach((id,n)=>{const i=byId(id);L.push(`${n+1}. ${i.n} [${id}]`,`   ${C[i.c][0]} · ${X[i.x]} · ${i.t}`,"   Skills: "+i.k.map(k=>SL[k]).join(", "),"")});
-  show("Your project brief",L.join("\n")+"\nPlease reply with questions or next steps.","Project brief — "+cart.length+" concepts");
+  show("Your project brief"+tkt,L.join("\n")+"\nPlease reply with questions or next steps.",`${visitor&&visitor.ticket?"["+visitor.ticket+"] ":""}Project brief — ${cart.length} concepts`);
 };
 $("#cb").onclick=()=>{cart=[];save();render();rc()};
 $("#ci").onclick=()=>{
   $("#cf").reset();
   if(visitor){
     if(visitor.country)$("#ctry").value=visitor.country;
-    if(visitor.date||visitor.time)$("#mdt").value=`${visitor.date||""} ${visitor.time||""} ${visitor.tz||""} (${visitor.mode||"Call"})`.trim();
+    if(visitor.call)$("#mdt").value=`${visitor.call.date} ${visitor.call.time} (${visitor.call.tz})`.trim();
   }
   T("#m1",true);
 };
 $("#cf").onsubmit=e=>{
   e.preventDefault();const v=i=>$("#"+i).value.trim()||"—";
-  show("Your custom idea",["CUSTOM PROJECT IDEA","Date: "+day(),"Country: "+v("ctry"),"Meeting Request: "+v("mdt"),"Title: "+v("t"),"Spec: "+v("s"),"Target unit cost: "+v("c"),"Timeline: "+v("tl"),"Other requirements: "+v("r")].join("\n"),"Custom project: "+v("t"));
+  const tktPrefix=visitor&&visitor.ticket?`[${visitor.ticket}] `:"";
+  show("Your custom idea",[`${tktPrefix}CUSTOM PROJECT IDEA`,ticketHeader(),"Date: "+day(),"Country: "+v("ctry"),"Meeting Request: "+v("mdt"),"Title: "+v("t"),"Spec: "+v("s"),"Target unit cost: "+v("c"),"Timeline: "+v("tl"),"Other requirements: "+v("r")].join("\n"),`${tktPrefix}Custom project: `+v("t"));
 };
 let qTimer=null;
 $("#q").oninput=e=>{S.q=e.target.value;render();clearTimeout(qTimer);qTimer=setTimeout(()=>{if(S.q.trim())logEvent("searches",S.q.trim())},600)};
