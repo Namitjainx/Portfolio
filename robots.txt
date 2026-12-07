@@ -23,3 +23,7 @@ User-agent: PerplexityBot
 Allow: /
 
 Sitemap: https://inhousebynamit.com/sitemap.xml
+
+User-agent: *
+Allow: /
+Sitemap: https://inhousebynamit.com/sitemap.xml
