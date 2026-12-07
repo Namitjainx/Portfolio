@@ -128,7 +128,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--soft);fo
 <g><use href="#chip" x="520" y="300"/><use href="#tr" x="40" y="480"/><use href="#tr" x="760" y="120"/><use href="#chip" x="1020" y="140"/></g>
 <g><use href="#tr" x="300" y="620"/><use href="#chip" x="260" y="360"/><use href="#tr" x="560" y="500"/></g></svg>
 <header><div class="shell row"><div class="brand"><div class="mark"></div><div><h1>Inhouse by Namit Jain</h1><p>Turnkey hardware &amp; product development — concept catalog</p></div></div>
-<div class="act"><button class="ib" id="hdr_call">Set up a discovery call</button><a class="ib" id="hdr_em" href="https://mail.google.com/mail/?view=cm&fs=1&to=namit.jain%40inhousebynamit.com" target="_blank" rel="noopener noreferrer">Email ↗</a><button class="ib" id="th" aria-label="Toggle theme">Light</button><button class="ib" id="co">Project brief <span class="cnt" id="cc">0</span></button><button class="ib" id="lb">Visitor sign-in</button></div></div></header>
+<div class="act"><button class="ib" id="lb">Visitor sign-in</button><a class="ib" id="hdr_em" href="https://mail.google.com/mail/?view=cm&fs=1&to=namit.jain%40inhousebynamit.com" target="_blank" rel="noopener noreferrer">Email ↗</a><button class="ib" id="th" aria-label="Toggle theme">Light</button><button class="ib" id="co">Project brief <span class="cnt" id="cc">0</span></button><button class="ib" id="hdr_call">Set up a discovery call</button></div></div></header>
 <section class="intro"><div class="shell"><div class="ig"><div><h2>Browse concepts across the stack, from PCB to silicon.</h2><p class="lede">Indicative development scopes this team can quote and build, for clients worldwide. Filter by discipline, add items to a brief, request a meeting, and send it via email.</p></div>
 <div class="stats"><div class="stat"><b id="s1">101</b><span>Concepts</span></div><div class="stat"><b>8</b><span>Disciplines</span></div><div class="stat"><b id="s3">12</b><span>Fields</span></div></div></div>
 <div class="notice">Quotes are issued in your currency. Defense, RF and cryptographic concepts are subject to export licensing (India SCOMET and your country's rules). Items tagged “Synthetic research” are educational models, not foundry-qualified designs.</div>
@@ -194,6 +194,10 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--soft);fo
 <div class="two"><div class="fl"><label for="mdt">Meeting request (optional)</label><input id="mdt" placeholder="Date & time + timezone"></div><div class="fl"><label for="ctry">Your country</label><input id="ctry"></div></div>
 <div class="fl"><label for="r">Other requirements / questions</label><textarea id="r" placeholder="Certifications, existing IP, deadlines, questions…"></textarea></div>
 <div class="acts"><button class="btn">Prepare email brief</button><button type="button" class="btn g" data-close>Cancel</button></div></form></div></div>
+
+<!-- Simple Confirmation Modal -->
+<div class="mw" id="m_ack"><div class="modal" role="dialog" aria-modal="true" style="max-width:460px"><div class="mh"><div><h3 id="ack_t">Request accepted</h3><p id="ack_b" style="margin-top:8px;font-size:14px;color:var(--ink)"></p></div><button class="x" data-close>✕</button></div>
+<div class="acts"><button type="button" class="btn" data-close>Close</button></div></div></div>
 
 <!-- Output / Send Email Modal -->
 <div class="mw" id="m2"><div class="modal" role="dialog" aria-modal="true"><div class="mh"><div><h3 id="m2t">Your message</h3><p>Click <strong>Send via Email</strong> (or <strong>Open in Gmail</strong>) to send to namit.jain@inhousebynamit.com.</p></div><button class="x" data-close>✕</button></div>
@@ -388,8 +392,13 @@ $("#lf").onsubmit=async e=>{
     "Timezone: "+visitor.tz
   ].join("\n");
 
-  const sentDirect=await dispatchToZoho(subj, loginBody);
-  show(`Visitor saved (${visitor.ticket})`, loginBody + (sentDirect ? "\n\n[Sent automatically to namit.jain@inhousebynamit.com]" : ""), subj);
+  const includeTrack=visitor.track!==false;
+  const fullLoginBody=includeTrack?loginBody+"\n\n"+buildActivitySummary():loginBody;
+  await dispatchToZoho(subj, fullLoginBody);
+  closeAll();
+  $("#ack_t").textContent=`Signed in (${visitor.ticket})`;
+  $("#ack_b").textContent=`Your visitor profile has been saved under ticket ${visitor.ticket}. You can now set up a discovery call.`;
+  T("#m_ack",true);
 };
 $("#vout").onclick=doSignOut;
 
@@ -434,8 +443,13 @@ $("#callf").onsubmit=async e=>{
     "Agenda / Notes: "+(visitor.call.note||"—")
   ].join("\n");
 
-  const sentDirect=await dispatchToZoho(subj, callBody);
-  show(`Discovery call (${visitor.ticket})`, callBody + (sentDirect ? "\n\n[Sent automatically to namit.jain@inhousebynamit.com]" : ""), subj);
+  const includeTrack=!visitor||visitor.track!==false;
+  const fullCallBody=includeTrack?callBody+"\n\n"+buildActivitySummary():callBody;
+  await dispatchToZoho(subj, fullCallBody);
+  closeAll();
+  $("#ack_t").textContent="Discovery call request accepted";
+  $("#ack_b").textContent="Your call request has been accepted and you will receive a confirmation within 24 hours.";
+  T("#m_ack",true);
 };
 
 function show(title,text,subj){
