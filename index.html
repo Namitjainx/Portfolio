@@ -128,16 +128,16 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--soft);fo
 <g><use href="#chip" x="520" y="300"/><use href="#tr" x="40" y="480"/><use href="#tr" x="760" y="120"/><use href="#chip" x="1020" y="140"/></g>
 <g><use href="#tr" x="300" y="620"/><use href="#chip" x="260" y="360"/><use href="#tr" x="560" y="500"/></g></svg>
 <header><div class="shell row"><div class="brand"><div class="mark"></div><div><h1>Inhouse by Namit Jain</h1><p>Turnkey hardware &amp; product development — concept catalog</p></div></div>
-<div class="act"><button class="ib" id="lb">Visitor sign-in</button><a class="ib" href="mailto:namit.jain@inhousebynamit.com">Email ↗</a><a class="ib" href="https://www.linkedin.com/in/namit-jain-8364ab200" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><button class="ib" id="th" aria-label="Toggle theme">Dark</button><button class="ib" id="co">Project brief <span class="cnt" id="cc">0</span></button></div></div></header>
+<div class="act"><button class="ib" id="lb">Visitor sign-in</button><a class="ib" id="hdr_em" href="https://mail.google.com/mail/?view=cm&fs=1&to=namit.jain%40inhousebynamit.com" target="_blank" rel="noopener noreferrer">Email ↗</a><a class="ib" href="https://www.linkedin.com/in/namit-jain-8364ab200" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><button class="ib" id="th" aria-label="Toggle theme">Dark</button><button class="ib" id="co">Project brief <span class="cnt" id="cc">0</span></button></div></div></header>
 <section class="intro"><div class="shell"><div class="ig"><div><h2>Browse concepts across the stack, from PCB to silicon.</h2><p class="lede">Indicative development scopes this team can quote and build, for clients worldwide. Filter by discipline, add items to a brief, request a meeting, and send it via email.</p></div>
 <div class="stats"><div class="stat"><b id="s1">101</b><span>Concepts</span></div><div class="stat"><b>8</b><span>Disciplines</span></div><div class="stat"><b id="s3">12</b><span>Fields</span></div></div></div>
 <div class="notice">Quotes are issued in your currency. Defense, RF and cryptographic concepts are subject to export licensing (India SCOMET and your country's rules). Items tagged “Synthetic research” are educational models, not foundry-qualified designs.</div>
-<div class="vbar" id="vbar"><span id="vstatus">Guest session — sign in to attach your name/company, meeting time, and browsing activity to your email brief.</span><button class="lnk" id="vopen">Sign in / Set meeting details</button></div></div></section>
+<div class="vbar" id="vbar"><span id="vstatus">Guest session — sign in to attach your name/company, meeting time, and browsing activity to your email brief.</span><div style="display:flex;gap:12px;align-items:center"><button class="lnk" id="vopen">Sign in / Set meeting details</button><button class="lnk" id="vbar_out" hidden style="color:var(--red)">Sign out</button></div></div></div></section>
 <main class="shell"><aside><div class="sb">⌕<input type="search" id="q" placeholder="Search: LoRa, FPGA, humanoid…" aria-label="Search"></div>
 <div class="f"><h3>Category</h3><div id="cl"></div></div><div class="f"><h3>Complexity</h3><div class="chips" id="fc"></div></div><div class="f"><h3>Skill set</h3><div class="chips" id="fs"></div></div><div class="f"><h3>Application field</h3><div class="chips" id="ff"></div></div>
 <button class="lnk" id="clr">Clear all filters</button></aside>
 <section><div class="head"><span id="rc">101 concepts</span><button class="ib" id="ci">+ Submit a custom idea</button></div><div class="grid" id="g"></div></section></main>
-<footer><div class="shell"><p>Concepts are indicative scopes, not off-the-shelf products. Timelines run from kickoff to a working engineering prototype.</p><p>Send your brief, custom query, or meeting request via email to <a href="mailto:namit.jain@inhousebynamit.com">namit.jain@inhousebynamit.com</a>. Include your country so we can check export rules.</p></div></footer>
+<footer><div class="shell"><p>Concepts are indicative scopes, not off-the-shelf products. Timelines run from kickoff to a working engineering prototype.</p><p>Send your brief, custom query, or meeting request via email to <a href="https://mail.google.com/mail/?view=cm&fs=1&to=namit.jain%40inhousebynamit.com" target="_blank" rel="noopener noreferrer">namit.jain@inhousebynamit.com</a>. Include your country so we can check export rules.</p></div></footer>
 <div class="scrim" id="sc"></div>
 <aside class="drawer" id="dr" role="dialog" aria-label="Project brief"><div class="dh"><h3>Project brief</h3><button class="x" data-close aria-label="Close">✕</button></div><div class="db" id="db"></div>
 <div class="df"><button class="btn" id="gb" disabled>Generate project brief</button><button class="btn g" id="cb" disabled>Clear brief</button></div></aside>
@@ -146,8 +146,21 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--soft);fo
 <div class="mw" id="m0"><div class="modal" role="dialog" aria-modal="true"><div class="mh"><div><h3>Visitor sign-in &amp; meeting setup</h3><p>Saved locally in your browser and included in your prepared email to namit.jain@inhousebynamit.com when you click Send.</p></div><button class="x" data-close>✕</button></div>
 <form id="lf"><div class="two"><div class="fl"><label for="vn">Your name</label><input id="vn" required placeholder="e.g. Priya Sharma"></div><div class="fl"><label for="ve">Your email</label><input id="ve" type="email" required placeholder="priya@company.com"></div></div>
 <div class="two"><div class="fl"><label for="vc">Company / Organization</label><input id="vc" placeholder="Optional"></div><div class="fl"><label for="vctry">Country</label><input id="vctry" placeholder="e.g. India, USA, Germany"></div></div>
-<div class="two"><div class="fl"><label for="vdt">Preferred meeting date</label><input id="vdt" type="date"></div><div class="fl"><label for="vtm">Preferred time &amp; timezone</label><input id="vtm" placeholder="e.g. 16:00 IST / 10:30 CET"></div></div>
-<div class="fl"><label for="vmt">Meeting format</label><select id="vmt"><option value="Google Meet / Zoom">Google Meet / Zoom</option><option value="Phone / Audio Call">Phone / Audio Call</option><option value="Email Async Review">Email Async Review</option></select></div>
+<div class="two"><div class="fl"><label for="vdt">Preferred meeting date</label><input id="vdt" type="date"></div><div class="fl"><label for="vtm">Preferred time</label><input id="vtm" type="time" value="16:00"></div></div>
+<div class="two"><div class="fl"><label for="vtz">Timezone</label><select id="vtz">
+  <option value="IST (UTC+05:30)">IST — India Standard Time (UTC+05:30)</option>
+  <option value="UTC (UTC+00:00)">UTC — Coordinated Universal Time (UTC+00:00)</option>
+  <option value="EST/EDT (America/New_York)">EST / EDT — US Eastern (UTC-05:00 / -04:00)</option>
+  <option value="CST/CDT (America/Chicago)">CST / CDT — US Central (UTC-06:00 / -05:00)</option>
+  <option value="MST/MDT (America/Denver)">MST / MDT — US Mountain (UTC-07:00 / -06:00)</option>
+  <option value="PST/PDT (America/Los_Angeles)">PST / PDT — US Pacific (UTC-08:00 / -07:00)</option>
+  <option value="GMT/BST (Europe/London)">GMT / BST — UK / London (UTC+00:00 / +01:00)</option>
+  <option value="CET/CEST (Europe/Berlin)">CET / CEST — Central Europe (UTC+01:00 / +02:00)</option>
+  <option value="GST (Asia/Dubai)">GST — Gulf / Dubai (UTC+04:00)</option>
+  <option value="SGT (Asia/Singapore)">SGT — Singapore (UTC+08:00)</option>
+  <option value="JST (Asia/Tokyo)">JST — Japan Standard Time (UTC+09:00)</option>
+  <option value="AEST/AEDT (Australia/Sydney)">AEST / AEDT — Australia Eastern (UTC+10:00 / +11:00)</option>
+</select></div><div class="fl"><label for="vmt">Meeting format</label><select id="vmt"><option value="Google Meet / Zoom">Google Meet / Zoom</option><option value="Phone / Audio Call">Phone / Audio Call</option><option value="Email Async Review">Email Async Review</option></select></div></div>
 <label class="chk"><input type="checkbox" id="vtr" checked><span>Include my session browsing activity (filters, searches, viewed/selected concepts, and time spent) in the prepared email so Namit has context before our call.</span></label>
 <div class="acts"><button class="btn">Save visitor profile</button><button type="button" class="btn g" id="vout">Sign out / Clear</button><button type="button" class="btn g" data-close>Cancel</button></div></form></div></div>
 
@@ -161,7 +174,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--soft);fo
 
 <!-- Output / Send Email Modal -->
 <div class="mw" id="m2"><div class="modal" role="dialog" aria-modal="true"><div class="mh"><div><h3 id="m2t">Your message</h3><p>Click <strong>Send via Email</strong> (or <strong>Open in Gmail</strong>) to send to namit.jain@inhousebynamit.com.</p></div><button class="x" data-close>✕</button></div>
-<textarea class="out" id="ot" readonly></textarea><div class="acts"><button class="btn" id="cp">Copy text</button><a class="btn g" id="em" hidden>Send via Email</a><a class="btn g" id="gm" target="_blank" rel="noopener noreferrer" hidden>Open in Gmail</a></div><div class="st" id="so">Copied.</div></div></div>
+<textarea class="out" id="ot" readonly></textarea><div class="acts"><a class="btn" id="gm" target="_blank" rel="noopener noreferrer" hidden>Open in Gmail ↗</a><a class="btn g" id="ol" target="_blank" rel="noopener noreferrer" hidden>Open in Outlook ↗</a><button class="btn g" id="cp">Copy text</button><button class="btn g" id="dl">Download .txt</button></div><div class="st" id="so">Copied.</div></div></div>
 <script>
 (()=>{"use strict";
 const CFG={email:"namit.jain@inhousebynamit.com"};
@@ -294,16 +307,21 @@ const logEvent=(bucket,val)=>{if(!val)return;if(!B[bucket].includes(val))B[bucke
 const saveVisitor=()=>{try{if(visitor)localStorage.setItem("njc_visitor_v1",JSON.stringify(visitor));else localStorage.removeItem("njc_visitor_v1")}catch(e){}};
 
 function syncVisitorUI(){
-  const lb=$("#lb"),st=$("#vstatus");
+  const lb=$("#lb"),st=$("#vstatus"),vo=$("#vopen"),vbo=$("#vbar_out");
   if(visitor&&visitor.name&&visitor.email){
     lb.textContent=visitor.name;
     lb.classList.add("on");
-    const mInfo=visitor.date||visitor.time?` · Meeting: ${visitor.date||"TBD"} ${visitor.time||""} (${visitor.mode||"Call"})`:"";
+    const tzShort=visitor.tz?visitor.tz.split(" ")[0]:"";
+    const mInfo=visitor.date||visitor.time?` · Meeting: ${visitor.date||"TBD"} ${visitor.time||""} ${tzShort} (${visitor.mode||"Call"})`:"";
     st.innerHTML=`Signed in as <strong>${visitor.name}</strong> (${visitor.email})${mInfo}`;
+    vo.textContent="Edit meeting / details";
+    vbo.hidden=false;
   }else{
     lb.textContent="Visitor sign-in";
     lb.classList.remove("on");
     st.textContent="Guest session — sign in to attach your name/company, meeting time, and browsing activity to your email brief.";
+    vo.textContent="Sign in / Set meeting details";
+    vbo.hidden=true;
   }
 }
 
@@ -324,7 +342,7 @@ function buildActivitySummary(){
     "Visitor Email: "+(visitor&&visitor.email?visitor.email:"Not provided"),
     "Company: "+(visitor&&visitor.company?visitor.company:"—"),
     "Country: "+(visitor&&visitor.country?visitor.country:"—"),
-    "Meeting Request: "+(visitor&&(visitor.date||visitor.time)?`${visitor.date||"Flexible"} | ${visitor.time||"Flexible"} | ${visitor.mode||"Call"}`:"None set"),
+    "Meeting Request: "+(visitor&&(visitor.date||visitor.time)?`${visitor.date||"Flexible"} | ${visitor.time||"Flexible"} ${visitor.tz||""} | ${visitor.mode||"Call"}`:"None set"),
     "Session Duration: "+dur,
     "Active Filters: "+(activeFilters.length?activeFilters.join(" | "):"None"),
     "Categories Browsed: "+(B.categories.length?B.categories.join(", "):"None"),
@@ -361,14 +379,17 @@ const openLogin=()=>{
   if(visitor){
     $("#vn").value=visitor.name||"";$("#ve").value=visitor.email||"";
     $("#vc").value=visitor.company||"";$("#vctry").value=visitor.country||"";
-    $("#vdt").value=visitor.date||"";$("#vtm").value=visitor.time||"";
+    $("#vdt").value=visitor.date||"";$("#vtm").value=visitor.time||"16:00";
+    if(visitor.tz)$("#vtz").value=visitor.tz;
     $("#vmt").value=visitor.mode||"Google Meet / Zoom";
     $("#vtr").checked=visitor.track!==false;
   }
   T("#m0",true);
 };
+const doSignOut=()=>{visitor=null;saveVisitor();$("#lf").reset();$("#vtr").checked=true;syncVisitorUI();closeAll()};
 $("#lb").onclick=openLogin;
 $("#vopen").onclick=openLogin;
+$("#vbar_out").onclick=doSignOut;
 $("#lf").onsubmit=e=>{
   e.preventDefault();
   visitor={
@@ -378,31 +399,31 @@ $("#lf").onsubmit=e=>{
     country:$("#vctry").value.trim(),
     date:$("#vdt").value,
     time:$("#vtm").value.trim(),
+    tz:$("#vtz").value,
     mode:$("#vmt").value,
     track:$("#vtr").checked
   };
   saveVisitor();syncVisitorUI();closeAll();
 };
-$("#vout").onclick=()=>{visitor=null;saveVisitor();$("#lf").reset();$("#vtr").checked=true;syncVisitorUI();closeAll()};
+$("#vout").onclick=doSignOut;
 
 function show(title,text,subj){
   const includeTrack=!visitor||visitor.track!==false;
   const fullText=includeTrack?text+"\n\n"+buildActivitySummary():text;
   closeAll();$("#m2t").textContent=title;$("#ot").value=fullText;$("#so").classList.remove("on");T("#m2",true);
   if(CFG.email){
-    const safeBody=fullText.slice(0,1500);
-    const mailHref="mailto:"+encodeURIComponent(CFG.email)+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(safeBody);
+    const safeBody=fullText.slice(0,1800);
     const gmailHref="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(CFG.email)+"&su="+encodeURIComponent(subj)+"&body="+encodeURIComponent(safeBody);
-    $("#em").hidden=false;$("#em").href=mailHref;
-    $("#em").onclick=()=>{
-      if(navigator.clipboard){navigator.clipboard.writeText(fullText).catch(()=>{})}
-      $("#so").textContent="Brief & activity copied to clipboard — if your mail client didn't open, paste into your email.";
-      $("#so").classList.add("on");
-    };
+    const outlookHref="https://outlook.live.com/mail/0/deeplink/compose?to="+encodeURIComponent(CFG.email)+"&subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(safeBody);
     $("#gm").hidden=false;$("#gm").href=gmailHref;
+    $("#ol").hidden=false;$("#ol").href=outlookHref;
   }
 }
-$("#cp").onclick=()=>{const o=$("#ot");$("#so").textContent="Copied.";navigator.clipboard.writeText(o.value).then(()=>{$("#so").classList.add("on")}).catch(()=>o.select())};
+$("#cp").onclick=()=>{const o=$("#ot");$("#so").textContent="Copied to clipboard.";navigator.clipboard.writeText(o.value).then(()=>{$("#so").classList.add("on")}).catch(()=>o.select())};
+$("#dl").onclick=()=>{
+  const blob=new Blob([$("#ot").value],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="inhouse-project-brief-"+day()+".txt";a.click();URL.revokeObjectURL(a.href);
+};
 const day=()=>new Date().toISOString().slice(0,10);
 $("#gb").onclick=()=>{
   const ctry=(visitor&&visitor.country)||"";
@@ -415,7 +436,7 @@ $("#ci").onclick=()=>{
   $("#cf").reset();
   if(visitor){
     if(visitor.country)$("#ctry").value=visitor.country;
-    if(visitor.date||visitor.time)$("#mdt").value=`${visitor.date||""} ${visitor.time||""} (${visitor.mode||"Call"})`.trim();
+    if(visitor.date||visitor.time)$("#mdt").value=`${visitor.date||""} ${visitor.time||""} ${visitor.tz||""} (${visitor.mode||"Call"})`.trim();
   }
   T("#m1",true);
 };
@@ -433,4 +454,3 @@ let st=null;try{st=localStorage.getItem("njc_theme")}catch(e){}theme(st);
 function fac(){chips($("#fc"),X,v=>v,S.x,"complexities");chips($("#fs"),Object.keys(SL),v=>SL[v],S.k,"skills");chips($("#ff"),F,v=>v,S.f,"fields")}
 $("#s1").textContent=D.length;$("#s3").textContent=F.length;cats();fac();render();rc();syncVisitorUI();
 })();
-</script></body></html>
