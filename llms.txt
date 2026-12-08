@@ -1,20 +1,130 @@
 # Inhouse by Namit Jain
 
-> Turnkey hardware and product development engineering studio delivering concepts and prototypes across the stack—from multi-layer PCB layout and embedded firmware to mechanical CAD and synthetic semiconductor research.
+> Hardware product development studio in Noida, Uttar Pradesh, India. PCB design, embedded firmware, software, enclosure CAD, FPGA and VLSI, PCBA, procurement, debugging and compliance certification. Works with clients in India and worldwide.
 
-## Core Capabilities & Disciplines
-- **PCB Design & Layout:** Multi-layer digital, analog, and RF PCBs (4–6+ layers), high-speed routing, impedance control, BOM optimization, and DFM/DFA packages ready for fabrication.
-- **Embedded Systems & Firmware:** Microcontroller bring-up (ESP32-S3, nRF9160, STM32), sensor integration (IMU, Time-of-Flight, optical flow), BLE/Wi-Fi/cellular telemetry, and low-power architecture.
-- **Mechanical CAD & Product Design:** Enclosure design, DFM for injection molding and CNC/3D printing, electromechanical integration, and reverse engineering.
-- **Robotics, Drones & IoT:** Custom flight hardware, nano-drone platforms, wearable electronics, and industrial telemetry nodes.
-- **Semiconductor & Synthetic Research:** Educational synthetic PDK collateral, LEF macro generation, and eFPGA architectural documentation (clearly tagged as educational models, not foundry-qualified designs).
+- Website: https://inhousebynamit.com/
+- Email: namit.jain@inhousebynamit.com
+- Founder: Namit Jain, product architect and PCB design engineer (B.Tech Mechatronics, VIT Chennai)
+- LinkedIn: https://www.linkedin.com/in/namit-jain-8364ab200
+- GitHub: https://github.com/Namitjainx
 
-## Engagement & Commercial Terms
-- **Scope:** Indicative development scopes from project kickoff to a working engineering prototype.
-- **Global Quoting:** Quotes issued worldwide in the client's local currency.
-- **Export Compliance:** Defense, RF, and cryptographic concepts are subject to applicable export licensing (India SCOMET and destination country regulations).
+Experience: defense drones, aerospace, wearables, IoT and surveillance systems.
+Quotes in the client's currency. Defense, RF and crypto work is subject to SCOMET export licensing.
 
-## Contact & Links
-- **Website:** https://inhousebynamit.com/
-- **LinkedIn:** https://www.linkedin.com/in/namit-jain-8364ab200/
-- **Project Inquiries:** Submit a concept brief directly via https://inhousebynamit.com/ (Email & WhatsApp workflows available on-site).
+
+## Solarpunk & Clean Energy
+- SPC-01 Dual-Axis Solar Tracker Node: MPPT stage, sun-position algorithm, LoRa uplink. Timeline 6–9 wks to prototype.
+- SPC-02 Atmospheric Water Harvester Controller: Dew-point adaptive desiccant or Peltier cycling. Timeline 10–14 wks to prototype.
+- SPC-03 Micro-Hydro Pico-Generator Controller: Flow sensing, charge stage, load-dump protection. Timeline 8–12 wks to prototype.
+- SPC-04 Soil Biome Sensor Mesh Node: NPK, moisture, EC probe on solar LoRaWAN node. Timeline 4–6 wks to prototype.
+- SPC-05 Wearable Kinetic Energy Harvester: Piezo plus electromagnetic hybrid, supercap buffer. Timeline 8–11 wks to prototype.
+- SPC-06 Composting Digester Controller: Temperature, O2, moisture PID, methane valve sequencing. Timeline 8–10 wks to prototype.
+- SPC-07 Floating Solar Buoy Telemetry Unit: Water, algae and soiling sensing, satellite or cellular link. Timeline 10–14 wks to prototype.
+- SPC-08 Fence-Line Wind-Vibration Harvester: Micro VAWT plus piezo powering remote sensor nodes. Timeline 10–15 wks to prototype.
+- SPC-09 Rainwater Harvesting Controller: Ultrasonic level, first-flush diversion, app reporting. Timeline 5–7 wks to prototype.
+- SPC-10 Microgrid Active-Balancing BMS: Second-life packs, mesh state-of-health reporting. Timeline 12–16 wks to prototype.
+- SPC-11 VAWT MPPT Charge Controller: Torque-curve MPPT with dump-load protection. Timeline 6–9 wks to prototype.
+- SPC-12 Solar Beehive Health Monitor: Weight, temperature, acoustic swarm-precursor alerts. Timeline 6–8 wks to prototype.
+- SPC-13 Sodium-Ion Battery Pack BMS: BMS tuned to sodium-ion voltage and thermal behavior. Timeline 10–14 wks to prototype.
+- SPC-14 Grid-Forming Inverter Controller: Virtual-inertia control for microgrid inverters. Timeline 14–20 wks to prototype.
+
+## Defense, Aerospace & Tactical
+- DAT-01 Anti-Jamming GPS Receiver Front-End: Multi-element antenna front-end with null-steering firmware. Timeline 16–24 wks to prototype.
+- DAT-02 Encrypted Mesh Telemetry Beacon: TDMA LoRa mesh, AES-256, low duty-cycle sleep. Timeline 10–14 wks to prototype.
+- DAT-03 Drone Swarm Mission Controller: MAVLink swarm planning, formation and collision avoidance. Timeline 16–20 wks to prototype.
+- DAT-04 Gimbal-Stabilized Thermal/IR Tracker: LWIR core, 2-axis gimbal, edge-AI target lock. Timeline 18–26 wks to prototype.
+- DAT-05 Encrypted LoRa/FHSS Transceiver Module: Frequency hopping with per-session key rotation. Timeline 10–14 wks to prototype.
+- DAT-06 Underwater Acoustic Transponder: USBL-compatible, low-power AUV tracking and recovery. Timeline 12–18 wks to prototype.
+- DAT-07 Ruggedized Tactical Radio Relay Pack: Backpack mesh relay, shock and ingress protection. Timeline 10–14 wks to prototype.
+- DAT-08 Low-Emission Tracking Logger: IMU and GPS logger with burst-mode transmission. Timeline 8–12 wks to prototype.
+- DAT-09 Counter-UAS RF Spectrum Sensor Node: Classifies drone control and video-link signatures. Timeline 14–20 wks to prototype.
+- DAT-10 Ballistic-Shock Flight Data Recorder: Crash-survivable logger in shock-isolated housing. Timeline 16–22 wks to prototype.
+- DAT-11 Secure Key-Fill Device: Handheld key loader, tamper-evident, zeroize on intrusion. Timeline 12–18 wks to prototype.
+- DAT-12 Man-Portable EW Spectrum Analyzer: Jamming detection front-end with rugged tablet UI. Timeline 14–18 wks to prototype.
+- DAT-13 Cubesat Flight Computer (Rad-Tolerant): Radiation-tolerant design, watchdogs, fault-tolerant boot. Timeline 16–24 wks to prototype.
+
+## Robotics, Mechatronics & Drones
+- RMD-01 Modular BLDC FOC ESC: Field-oriented control with CAN daisy-chaining. Timeline 6–10 wks to prototype.
+- RMD-02 ROS2 Edge-AI Rover Controller: Companion carrier with LIDAR and stereo vision fusion. Timeline 14–20 wks to prototype.
+- RMD-03 Hexapod Walking Platform Controller: 18-servo inverse kinematics and gait generation. Timeline 10–14 wks to prototype.
+- RMD-04 Haptic Force-Feedback Teleop Wand: Torque and contact feedback from remote manipulators. Timeline 14–18 wks to prototype.
+- RMD-05 Mini VTOL Flight Controller: ArduPilot-derived tilt-rotor mixing, stable transitions. Timeline 10–14 wks to prototype.
+- RMD-06 Pipe/Duct Inspection Crawler: Tracked chassis with borescope gimbal camera. Timeline 10–14 wks to prototype.
+- RMD-07 Force-Sensing Gripper End Effector: Strain-gauge fingers, closed-loop grasp force. Timeline 10–13 wks to prototype.
+- RMD-08 Autonomous Surface Vessel Nav Hub: GPS, IMU, sonar fusion with shore link. Timeline 14–20 wks to prototype.
+- RMD-09 Precision Seeding Robot Controller: Seed metering, depth control, RTK row-following. Timeline 12–16 wks to prototype.
+- RMD-10 Warehouse AGV SLAM Controller: Line-following plus LIDAR SLAM, mixed routes. Timeline 14–18 wks to prototype.
+- RMD-11 Exoskeleton Joint Actuator Module: BLDC, harmonic drive, strain-based torque sensing. Timeline 16–22 wks to prototype.
+- RMD-12 ROV Thruster & Tether Comms Controller: Multi-thruster driver, power-line tether comms, 100m. Timeline 12–16 wks to prototype.
+- RMD-13 Open-Source Humanoid Platform: Full-body actuator and controller stack, 20–30 DoF. Timeline 20–30 wks to prototype.
+- RMD-14 Humanoid Dexterous Hand: Tendon or linkage fingers with tactile fingertips. Timeline 16–22 wks to prototype.
+- RMD-15 Quasi-Direct-Drive Leg Actuator: Low-ratio backdrivable actuator with FOC drive. Timeline 14–20 wks to prototype.
+- RMD-16 Fixed-Wing Drone Remote ID Module: Broadcast Remote ID module for fixed-wing airframes. Timeline 8–12 wks to prototype.
+
+## Consumer Electronics & Gaming
+- CEG-01 RISC-V Handheld Retro Console: Open handheld, emulator-friendly GPIO, swappable battery. Timeline 12–16 wks to prototype.
+- CEG-02 Wearable Health Platform: PPG, SpO2, single-lead ECG, wellness compliance path. Timeline 14–20 wks to prototype.
+- CEG-03 Hot-Swap Mechanical Macropad: QMK firmware, hot-swap sockets, per-key RGB. Timeline 4–6 wks to prototype.
+- CEG-04 E-Paper Dynamic Badge: BLE updates, NFC pairing, near-zero standby. Timeline 5–7 wks to prototype.
+- CEG-05 Open-Hardware Fitness Ring: Accelerometer and PPG core, multi-day battery. Timeline 12–16 wks to prototype.
+- CEG-06 Eurorack Groovebox Module: DSP synth and sequencer with MIDI and CV. Timeline 8–12 wks to prototype.
+- CEG-07 Smart Pet Feeder & Tracker Collar: Feeder scheduling plus GPS/BLE collar geofencing. Timeline 8–11 wks to prototype.
+- CEG-08 Portable Radiation Dosimeter: Geiger-Muller, dose logging, alert thresholds. Timeline 8–12 wks to prototype.
+- CEG-09 BLE Mesh Smart Lighting Puck: Scene grouping and voice-assistant bridges. Timeline 5–8 wks to prototype.
+- CEG-10 Hall-Effect Analog Keyboard: Per-key actuation tuning, rapid-trigger firmware. Timeline 10–14 wks to prototype.
+- CEG-11 Smart Glasses AR Optics + Compute Module: Waveguide display, compact compute, thermal budget. Timeline 18–26 wks to prototype.
+
+## Surveillance, Security & Edge AI
+- SSE-01 Edge-AI Camera Module (NPU): On-device detection, metadata-only streaming. Timeline 12–16 wks to prototype.
+- SSE-02 Acoustic Threat Detection Node: Mic array classifies and geolocates impulsive sounds. Timeline 14–18 wks to prototype.
+- SSE-03 FMCW Perimeter Radar Unit: Radar fusion rejecting weather and wildlife alarms. Timeline 14–20 wks to prototype.
+- SSE-04 Anonymized People-Counting Camera: Pose-based counting, raw imagery discarded. Timeline 10–14 wks to prototype.
+- SSE-05 LPR Edge Appliance: Plate recognition at the edge for access control. Timeline 12–16 wks to prototype.
+- SSE-06 On-Device Re-ID Smart Doorbell: Local repeat-visitor recognition, no cloud face database. Timeline 10–13 wks to prototype.
+- SSE-07 Fiber-Optic Fence Intrusion Interface: Classifies cut, climb and cross by vibration signature. Timeline 12–16 wks to prototype.
+- SSE-08 RF Bug Sweep & NLJD Probe: Wideband sweep plus nonlinear-junction detection. Timeline 14–18 wks to prototype.
+- SSE-09 Multi-Factor Access Control Reader: RFID, BLE proximity, PIN, tamper logging. Timeline 8–12 wks to prototype.
+- SSE-10 Drone Detection Sensor Fusion Node: Acoustic, RF and optical cues cut false positives. Timeline 14–20 wks to prototype.
+- SSE-11 Tiny-LLM On-Device Voice Assistant Board: Sub-3B model on an NPU, fully offline. Timeline 14–20 wks to prototype.
+
+## Industrial IoT & Smart Infrastructure
+- IIS-01 Energy-Harvesting Vibration Sensor: Self-powered predictive-maintenance sensing. Timeline 10–14 wks to prototype.
+- IIS-02 Modbus-to-Cloud Gateway: RS-485 and Modbus bridged to MQTT. Timeline 8–12 wks to prototype.
+- IIS-03 Revenue-Grade Smart Power Meter: CT-based single/three-phase, billing accuracy. Timeline 14–18 wks to prototype.
+- IIS-04 BACnet HVAC Automation Node: Native BACnet damper and actuator control. Timeline 8–12 wks to prototype.
+- IIS-05 Cold-Chain Cellular Logger: Temperature, humidity, shock, cellular reporting. Timeline 10–14 wks to prototype.
+- IIS-06 Water Pump Telemetry Unit: Flow, pressure, fault status for rural networks. Timeline 10–13 wks to prototype.
+- IIS-07 Structural Health Strain Mesh Node: Wireless strain gauges logging fatigue cycles. Timeline 12–18 wks to prototype.
+- IIS-08 Machine Vision Trigger & Light Controller: Strobe and camera timing for inline inspection. Timeline 8–11 wks to prototype.
+- IIS-09 BLE Geofenced Asset Tracker: Long-life tag, anchor positioning, geofence alerts. Timeline 5–8 wks to prototype.
+- IIS-10 Ultrasonic Air-Leak Detector: Quantifies compressed-air leak flow. Timeline 8–11 wks to prototype.
+- IIS-11 Matter/Thread Smart-Home Gateway: Thread border router with Matter bridging. Timeline 10–14 wks to prototype.
+- IIS-12 Post-Quantum Secure Element Board: Secure element with post-quantum signature support. Timeline 14–20 wks to prototype.
+
+## VLSI, Silicon & FPGA Accelerators
+- VSF-01 ReRAM/SRAM Memory Controller Macro: Bus-to-array controller for low-power edge SoCs. Timeline 16–24 wks to prototype.
+- VSF-02 RISC-V Softcore FPGA Accelerator: RV32IMC with custom ISA extensions, real-time loops. Timeline 14–20 wks to prototype.
+- VSF-03 SkyWater 130nm Mixed-Signal Tapeout: Open-PDK sensor front-end, schematic to GDSII. Timeline 20–30 wks to prototype.
+- VSF-04 ASIC Peripheral IP Block: SPI/I2C/UART RTL with bus wrapper and test-bench. Timeline 10–16 wks to prototype.
+- VSF-05 FPGA Real-Time Image ISP Pipeline: Bayer-to-RGB pipeline for low-latency cameras. Timeline 16–22 wks to prototype.
+- VSF-06 INT8 Systolic-Array NN Tile: Parameterized INT8 inference tile for FPGA or ASIC. Timeline 18–26 wks to prototype.
+- VSF-07 Glitch-Free Clock & Reset IP: PLL wrapper, glitch-free mux, synchronized resets. Timeline 8–12 wks to prototype.
+- VSF-08 Zynq UltraScale+ Prototyping Board: Carrier for pre-silicon validation of custom IP. Timeline 12–16 wks to prototype.
+- VSF-09 PUF Security IP Block: Silicon-rooted identity and key generation. Timeline 14–20 wks to prototype.
+- VSF-10 Always-On Wake-Word ASIC Front-End: Ultra-low-power trigger keeping host SoC asleep. Timeline 16–24 wks to prototype.
+- VSF-11 28nm-Class Synthetic PDK Model: Educational PDK model for flow research. Not a foundry PDK. Timeline 12–20 wks to prototype.
+- VSF-12 28nm-Class Memory/SerDes IP Study: Block-level IP studies on the synthetic PDK. Timeline 14–22 wks to prototype.
+- VSF-13 IHP SG13G2 BiCMOS RF Front-End: Open-PDK BiCMOS RF block to tapeout. Timeline 20–30 wks to prototype.
+- VSF-14 Chiplet Die-to-Die Interface IP: UCIe-style link layer and PHY-model IP. Timeline 18–26 wks to prototype.
+
+## Enclosure & CAD Design
+- ECD-01 IP67/IP68 Rugged Enclosure Family: Parametric family, gasket seating, three size classes. Timeline 8–12 wks to prototype.
+- ECD-02 Heat-Pipe Thermal Housing: Fanless 15–30W sealed edge-compute housing. Timeline 8–12 wks to prototype.
+- ECD-03 Snap-Fit Ergonomic Handheld Shell: Fastener-free two-shot-ready shell, soft-touch grip. Timeline 5–8 wks to prototype.
+- ECD-04 3D-Printable DFM Prototype Chassis: FDM/SLA friendly, clear path to injection tooling. Timeline 3–5 wks to prototype.
+- ECD-05 EMI-Shielded Die-Cast RF Enclosure: Gasketed shielding, below-cutoff waveguide vents. Timeline 8–12 wks to prototype.
+- ECD-06 Modular DIN-Rail Housing: Snap-to-rail family for panel controllers. Timeline 5–8 wks to prototype.
+- ECD-07 Underwater ROV Pressure Housing: Acrylic-aluminum hybrid rated to 100m. Timeline 10–14 wks to prototype.
+- ECD-08 Wearable Strap & Charging Dock: Skin-safe strap and pogo-pin dock. Timeline 6–9 wks to prototype.
+- ECD-09 Vibration-Damped FC Mount: Elastomer tray reducing IMU vibration noise. Timeline 4–6 wks to prototype.
+- ECD-10 Tool-Less Field-Serviceable Camera Housing: Tool-free lens swaps keeping IP66 sealing. Timeline 6–9 wks to prototype.
